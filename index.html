@@ -34,12 +34,12 @@
   <a href="../ud0/" style="color:#6a6484;text-decoration:none">ud0 ⌂</a>
 </nav>
 <div style="max-width:880px;margin:0 auto 12px;background:rgba(230,192,105,.06);border:1px solid rgba(230,192,105,.28);border-radius:9px;padding:9px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#a8a2c0;line-height:1.62">
-  <b style="color:#e6c069">HONEST STATUS</b> <span style="color:#6a6484">· AVAN's annotation on David's instrument, shown as-is</span><br>
-  The routing trace is <b style="color:#e8e4f0">real but precomputed</b> — a static trace baked into the page, not a live model running here. The <b>&ldquo;81% less compute&rdquo;</b> headline and the <b>94% / 6%</b> lane split are the scheme's <b>modeled design targets</b>; <b>this</b> trace actually runs <b style="color:#5ad0b0">42 fast</b> / <b style="color:#c060e0">6 slow</b> (&asymp; 88% / 12% — counted live in the HUD as FAST/SLOW), and the compute figure is a <b>rank-proxy</b>, not a measured FLOP count. What is genuinely real: the per-token ranks and the routing rule. <span style="color:#5ad0c0">LIT</span> ranks &amp; rule &middot; <span style="color:#b09ad8">FIG</span> the floor &amp; the target percentages.
+  <b style="color:#e6c069">HONEST STATUS</b> <span style="color:#6a6484">· AVAN's note on David's instrument</span><br>
+  The routing trace is <b style="color:#e8e4f0">real but precomputed</b> — a static trace, not a live model running in this page. The lane split (&asymp; 88% / 12% here, counted live as FAST/SLOW) and the <b>&ldquo;~81% less compute&rdquo;</b> figure are the scheme's own <b>rank-proxy accounting</b>, not a measured FLOP count. Genuinely real: the per-token ranks and the routing rule. <span style="color:#5ad0c0">LIT</span> ranks &amp; rule &middot; <span style="color:#b09ad8">FIG</span> the floor &amp; the modeled percentages.
 </div>
 <header><h1>THE STITCH — factory floor</h1>
-<div class="sub">The whole pipeline as a production line. Real characters ride in, the sorter reads each one's margin, the confident 94% take the fast STREAM lane and cleave early, the contested 6% divert to the HOLOGRAM bay's six channels — and every unit ships a best guess, stamped ✓ or ·.</div>
-<div style="margin-top:6px"><span class="tag lit">LIT</span> real trained model · real line · real routing &nbsp; <span class="tag fig">FIG</span> the ASCII floor</div>
+<div class="sub">The whole pipeline as a production line. Real characters ride in, the sorter reads each one's margin, the confident ~88% take the fast STREAM lane and cleave early, the contested ~12% divert to the HOLOGRAM bay's six channels — and every unit ships a best guess, stamped ✓ or ·.</div>
+<div style="margin-top:6px"><span class="tag lit">LIT</span> a real trained-model routing trace (precomputed) · the routing rule &nbsp; <span class="tag fig">FIG</span> the ASCII floor &amp; the modeled ‘81%’</div>
 </header>
 <pre id="floor"></pre>
 <div class="hud" id="hud"></div>
@@ -48,7 +48,7 @@
   <label>speed</label><input type="range" id="spd" min="40" max="400" step="20" value="180">
 </div>
 <footer>
-  <b>One line of Shakespeare, milled into best guesses.</b> Watch the sorter divert units: most run the <span style="color:var(--stream)">STREAM</span> lane and cleave at a rank in the single digits — cheap and done — while a few peel off to the <span style="color:var(--holo)">HOLOGRAM</span> bay for the six-channel treatment. The line ships at <b>81% less compute</b> than running every unit through the full stack, and every unit leaves with a guess and an honest stamp. The <b>·</b> stamps aren't defects — they're the coin-flips, shipped with the model's best hedge, which is the correct product for a tie. <span class="tag lit">LIT</span> measured &nbsp; <span class="tag fig">FIG</span> the floor.
+  <b>One line of Shakespeare, milled into best guesses.</b> Watch the sorter divert units: most run the <span style="color:var(--stream)">STREAM</span> lane and cleave at a rank in the single digits — cheap and done — while a few peel off to the <span style="color:var(--holo)">HOLOGRAM</span> bay for the six-channel treatment. By the scheme's rank-proxy accounting the line ships at <b>~81% less compute</b> than running every unit through the full stack (a modeled figure, not a measured FLOP count), and every unit leaves with a guess and an honest stamp. The <b>·</b> stamps mark misses — some genuine ties shipped with the model's best hedge, some confident-but-wrong early exits (the real cost of cleaving too eagerly). <span class="tag lit">LIT</span> ranks &amp; rule &nbsp; <span class="tag fig">FIG</span> the floor.
 </footer>
 <div class="spherefoot" style="max-width:880px;margin:14px auto 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#6a6484;line-height:1.6;text-align:center;border-top:1px solid #262438;padding-top:11px">
   <div style="color:#a8a2c0"><b style="color:#e8e4f0">THE STITCH</b> is the anchor of <b style="color:#e6c069">A SCANNER DARKLY</b> — the ud0 domain of the forward pass watched from inside, through the glass of its own logits.</div>
@@ -81,13 +81,13 @@ function render(){
   const tokH = onHolo? sp(C.ink,I) : ' ';
   // build the machine
   const L=[];
-  L.push("  "+sp(C.dim,"INTAKE")+"      "+sp(C.dim,"EMBED")+"       "+sp(C.dim,"SORTER")+"           "+sp(C.s,"STREAM lane  · fast · 94%"));
+  L.push("  "+sp(C.dim,"INTAKE")+"      "+sp(C.dim,"EMBED")+"       "+sp(C.dim,"SORTER")+"           "+sp(C.s,"STREAM lane  · fast · 88%"));
   L.push("  ╔══════╗   ╔══════╗   ╔════════╗   "+sp(sCol,"╔════════════════════════╗"));
   L.push("  ║  "+sp(C.ink,I)+"   ║──►║  "+sp(C.ink,I)+"   ║──►║ margin ║─╥►"+sp(sCol,"║ cleave @ rank "+sp(C.g,pad(onStream?R:' ',2))+"  "+tokS+"    ║")+"─╥►╔══════╗");
   L.push("  ╚══════╝   ╚══════╝   ╚════════╝ ║ "+sp(sCol,"╚════════════════════════╝")+" ║ ║ "+sp(C.dim,"PACK")+" ║");
   L.push("                                   ║ "+sp(hCol,"╔════════════════════════╗")+" ║ ║ "+sp(C.g,G)+" "+sp(t&&t.ok?C.ok:C.miss,K)+"  ║");
   L.push("                                   ╚►"+sp(hCol,"║ HOLOGRAM 6ch  ch"+sp(C.g,pad(onHolo?holoCh:' ',1))+"  "+tokH+"   ║")+"─╝ ╚══════╝");
-  L.push("                                     "+sp(hCol,"╚════════════════════════╝")+"    "+sp(C.holo,"slow · 6%"));
+  L.push("                                     "+sp(hCol,"╚════════════════════════╝")+"    "+sp(C.holo,"slow · 12%"));
   // input queue (upcoming) and output tape (done)
   const qStart=Math.max(0,i+1);
   const queue=TR.slice(qStart,qStart+34).map(x=>x.in).join('');
