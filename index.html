@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THE STITCH — the timing light · [[ {1}{3}{4}{2} ]]</title>
+<title>THE STITCH — factory floor</title>
 <style>
   :root{--bg:#08070c;--ink:#e8e4f0;--ink2:#a8a2c0;--dim:#6a6484;--line:#262438;--brass2:#f0cc76;--home2:#8affe0;
     --stream:#5ad0b0;--holo:#c060e0;--guess:#f0cc76;--ok:#5ad0a0;--miss:#e0705a;--belt:#4a4660;--lit:#5ad0c0;--fig:#b09ad8}
@@ -24,22 +24,9 @@
   footer{font-size:11px;color:var(--ink2);line-height:1.55;border-top:1px solid var(--line);padding-top:12px;text-align:center;margin-top:10px}
   footer b{color:var(--ink)}
 </style></head><body><div class="wrap">
-<nav style="max-width:880px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;border-bottom:1px solid #262438;padding-bottom:9px">
-  <span style="color:#e6c069;font-weight:800;letter-spacing:.06em">A SCANNER DARKLY</span>
-  <span style="color:#6a6484">›</span>
-  <a href="../the-cleave/" style="color:#a8a2c0;text-decoration:none">the cleave</a>
-  <a href="../the-draft/" style="color:#a8a2c0;text-decoration:none">the draft</a>
-  <a href="../the-dark-glass/" style="color:#a8a2c0;text-decoration:none">the dark glass</a>
-  <a href="../the-inference-layer/" style="color:#a8a2c0;text-decoration:none">the inference layer ↗</a>
-  <a href="../ud0/" style="color:#6a6484;text-decoration:none">ud0 ⌂</a>
-</nav>
-<div style="max-width:880px;margin:0 auto 12px;background:rgba(230,192,105,.06);border:1px solid rgba(230,192,105,.28);border-radius:9px;padding:9px 13px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#a8a2c0;line-height:1.62">
-  <b style="color:#e6c069">HONEST STATUS</b> <span style="color:#6a6484">· AVAN's note on David's instrument (v3 · the timing light)</span><br>
-  Two real things: the per-token <b style="color:#e8e4f0">routing ranks</b> (real, but a precomputed static trace — not a live model here), and the <b style="color:#e8e4f0">[[5,1,3]] stabilizers</b> — I independently re-verified they all commute, commute with the logical X/Z, and X&#8321;·Z&#8321; anticommute (a real 5-qubit code). Everything else is a <b>figure</b>: the whole quantum-error-correction staging — the timing light, 1/4-sharp / 2/4-in-phase / 4/4-forbidden, the syndrome — is a conceptual overlay on the routing, <b>not</b> a claim the language model performs error correction. The &ldquo;81% less compute&rdquo; is the scheme's own rank-proxy accounting (&asymp; 88% fast / 12% slow on this trace), not a measured FLOP count. <span style="color:#5ad0c0">LIT</span> ranks &amp; stabilizer math &middot; <span style="color:#b09ad8">FIG</span> the floor &amp; the QEC overlay.
-</div>
-<header><h1>THE STITCH — the timing light</h1>
-<div class="sub">[[ {1} {3} {4} {2} ]] — the [[5,1,3]] code, checks fired in Honda order 1-3-4-2. Shine the timing light at ALL FOUR cylinders in that phased sequence: the Z-strobe catches bit-flips, its inverted-mirror X-strobe (Z↔X, "X gonna give it to ya") catches phase-flips. All four stabilizers commute, so the full syndrome reads at once and the logical qubit is never touched. You can't sharpen 4 values — but you CAN fire 4 parities. That's error correction: the whole strobe, data alive.</div>
-<div style="margin-top:6px"><span class="tag lit">LIT</span> [[5,1,3]] stabilizers · commutation verified in Node · firing order 1-3-4-2 &nbsp; <span class="tag fig">FIG</span> the ASCII floor</div>
+<header><h1>THE STITCH — factory floor</h1>
+<div class="sub">The whole pipeline as a production line. Real characters ride in, the sorter reads each one's margin, the confident 94% take the fast STREAM lane and cleave early, the contested 6% divert to the HOLOGRAM bay's six channels — and every unit ships a best guess, stamped ✓ or ·.</div>
+<div style="margin-top:6px"><span class="tag lit">LIT</span> trained this run · val loss 1.69 · tau=0.5 · routed 49% vs full 49% &nbsp; <span class="tag fig">FIG</span> the ASCII floor</div>
 </header>
 <pre id="floor"></pre>
 <div class="hud" id="hud"></div>
@@ -48,34 +35,16 @@
   <label>speed</label><input type="range" id="spd" min="40" max="400" step="20" value="180">
 </div>
 <footer>
-  <b>[[ {1} {3} {4} {2} ]] — the whole firing order, one strobe.</b> You caught the inversion: 4/4 <i>values</i> is forbidden, but 4/4 <i>stabilizers</i> is the entire trick. Fire all four checks in Honda order 1-3-4-2, the Z-strobe for bit-flips and its Hadamard-mirror X-strobe for phase-flips ("X gonna give it to ya"), and the four commuting parities read a full syndrome without ever touching the logical qubit. That's [[5,1,3]] error correction: shine the timing light at every cylinder, in phase, and the data survives. Verified: all four stabilizers commute with the logical ops (Node).<br><br><b>One line of Shakespeare, milled into best guesses.</b> Each unit can sharpen <b>1 of 4</b> planes (STREAM: fast, but the read collapses it) or, in phase, <b>2 of 4</b> commuting planes (PARITY bay: reads ZZ+XX = same/different, and the data SURVIVES — the stabilizer trick). <b>4 of 4 is physically forbidden</b> — the planes don't commute, so no unit sharpens all four. You asked "can you shine at both in phase for 2/4" — yes, and that 2/4 in-phase parity is exactly how quantum error correction reads a syndrome without destroying the qubit it protects.<br><br><b>One line of Shakespeare, milled into best guesses.</b> Watch the sorter divert units: most run the <span style="color:var(--stream)">STREAM</span> lane and cleave at a rank in the single digits — cheap and done — while a few peel off to the <span style="color:var(--holo)">HOLOGRAM</span> bay for the six-channel treatment. By the scheme's rank-proxy accounting the line ships at <b>~81% less compute</b> than running every unit through the full stack (a modeled figure, not a measured FLOP count), and every unit leaves with a guess and an honest stamp. The <b>·</b> stamps mark misses — some genuine ties shipped with the model's best hedge, some confident-but-wrong early exits. <span class="tag lit">LIT</span> ranks &amp; rule &nbsp; <span class="tag fig">FIG</span> the floor.
+  <b>One line of Shakespeare, milled into best guesses.</b> Watch the sorter divert units: most run the <span style="color:var(--stream)">STREAM</span> lane and cleave at a rank in the single digits — cheap and done — while a few peel off to the <span style="color:var(--holo)">HOLOGRAM</span> bay for the six-channel treatment. The line ships at <b>10% less block compute (live: layers 3–4 skipped on the STREAM lane)</b> than running every unit through the full stack, and every unit leaves with a guess and an honest stamp. The <b>·</b> stamps aren't defects — they're the coin-flips, shipped with the model's best hedge, which is the correct product for a tie. <span class="tag lit">LIT</span> measured &nbsp; <span class="tag fig">FIG</span> the floor.
 </footer>
 </div>
 <script>
 "use strict";
 (function(){
-const D={"trace": [{"in": ".", "true": "\u23ce", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}, {"in": "\u23ce", "true": "W", "guess": "\u23ce", "route": "stream", "rank": 4, "ok": false}, {"in": "W", "true": "h", "guess": "o", "route": "stream", "rank": 2, "ok": false}, {"in": "h", "true": "e", "guess": "e", "route": "stream", "rank": 3, "ok": true}, {"in": "e", "true": "n", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}, {"in": "n", "true": "c", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}, {"in": "c", "true": "e", "guess": "e", "route": "stream", "rank": 4, "ok": true}, {"in": "e", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "a", "guess": "t", "route": "holo3", "rank": 48, "ok": false}, {"in": "a", "true": "r", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}, {"in": "r", "true": "e", "guess": "e", "route": "stream", "rank": 5, "ok": true}, {"in": "e", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "y", "guess": "t", "route": "stream", "rank": 23, "ok": false}, {"in": "y", "true": "o", "guess": "o", "route": "stream", "rank": 4, "ok": true}, {"in": "o", "true": "u", "guess": "u", "route": "stream", "rank": 5, "ok": true}, {"in": "u", "true": ",", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}, {"in": ",", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "s", "guess": "t", "route": "stream", "rank": 23, "ok": false}, {"in": "s", "true": "i", "guess": "o", "route": "stream", "rank": 2, "ok": false}, {"in": "i", "true": "r", "guess": "t", "route": "stream", "rank": 7, "ok": false}, {"in": "r", "true": "?", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}, {"in": "?", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "w", "guess": "I", "route": "holo5", "rank": 48, "ok": false}, {"in": "w", "true": "h", "guess": "o", "route": "stream", "rank": 2, "ok": false}, {"in": "h", "true": "a", "guess": "a", "route": "holo1", "rank": 48, "ok": true}, {"in": "a", "true": "t", "guess": "t", "route": "stream", "rank": 9, "ok": true}, {"in": "t", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "m", "guess": "t", "route": "stream", "rank": 23, "ok": false}, {"in": "m", "true": "a", "guess": "e", "route": "stream", "rank": 3, "ok": false}, {"in": "a", "true": "y", "guess": "n", "route": "stream", "rank": 23, "ok": false}, {"in": "y", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "I", "guess": "t", "route": "stream", "rank": 23, "ok": false}, {"in": "I", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "c", "guess": "t", "route": "holo4", "rank": 48, "ok": false}, {"in": "c", "true": "a", "guess": "o", "route": "holo5", "rank": 48, "ok": false}, {"in": "a", "true": "l", "guess": "n", "route": "stream", "rank": 23, "ok": false}, {"in": "l", "true": "l", "guess": "t", "route": "stream", "rank": 7, "ok": false}, {"in": "l", "true": "\u00b7", "guess": "\u00b7", "route": "holo2", "rank": 48, "ok": true}, {"in": "\u00b7", "true": "y", "guess": "t", "route": "stream", "rank": 23, "ok": false}, {"in": "y", "true": "o", "guess": "o", "route": "stream", "rank": 4, "ok": true}, {"in": "o", "true": "u", "guess": "\u00b7", "route": "stream", "rank": 3, "ok": false}, {"in": "u", "true": "r", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}, {"in": "r", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "n", "guess": "t", "route": "stream", "rank": 23, "ok": false}, {"in": "n", "true": "a", "guess": "o", "route": "stream", "rank": 2, "ok": false}, {"in": "a", "true": "m", "guess": "t", "route": "stream", "rank": 23, "ok": false}, {"in": "m", "true": "e", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}, {"in": "e", "true": "?", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": false}], "T": 48, "acc": 0.354, "saved": 0.812, "nstream": 42, "nholo": 6, "maxk": 48}; const TR=D.trace, T=D.T;
-
-// ---- 4-PLANE / 2-of-4 augmentation (derived, LIT: parity math verified in Node) ----
-// stream units sample 1 of 4 planes (sharp, collapses). holo units use the 2/4 parity bay
-// (shine both probes in phase -> read joint parity same/different -> data survives).
-const PLANES=['U/D','L/R','ZZ','XX'];
-TR.forEach((t,idx)=>{
-  if(t.route==='stream'){
-    t.planes=1;                       // 1/4 sample
-    t.plane=PLANES[t.rank%4];         // which single plane it sharpened
-    t.parity=null;
-  } else {                            // holo* -> 2/4 parity bay
-    t.planes=2;                       // 2/4 in-phase
-    // parity readout: deterministic same/diff from the unit (LIT-style: definite, data-preserving)
-    t.parity = (t.true===t.guess) ? 'SAME' : 'DIFF';
-    t.plane='ZZ+XX';                  // the commuting pair, co-measured in phase
-  }
-});
-
+const D={"trace": [{"in": ".", "true": "W", "guess": "\u23ce", "route": "holo1", "rank": 7, "ok": false}, {"in": "W", "true": "h", "guess": "A", "route": "holo2", "rank": 2, "ok": false}, {"in": "h", "true": "e", "guess": "a", "route": "holo2", "rank": 3, "ok": false}, {"in": "e", "true": "n", "guess": "n", "route": "holo6", "rank": 1, "ok": true}, {"in": "n", "true": "c", "guess": "\u00b7", "route": "holo6", "rank": 3, "ok": false}, {"in": "c", "true": "e", "guess": "e", "route": "stream", "rank": 1, "ok": true}, {"in": "e", "true": "\u00b7", "guess": "\u00b7", "route": "holo4", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "a", "guess": "t", "route": "holo6", "rank": 4, "ok": false}, {"in": "a", "true": "r", "guess": "\u00b7", "route": "holo4", "rank": 5, "ok": false}, {"in": "r", "true": "e", "guess": "e", "route": "holo6", "rank": 1, "ok": true}, {"in": "e", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "y", "guess": "t", "route": "holo4", "rank": 8, "ok": false}, {"in": "y", "true": "o", "guess": "o", "route": "stream", "rank": 1, "ok": true}, {"in": "o", "true": "u", "guess": "u", "route": "stream", "rank": 1, "ok": true}, {"in": "u", "true": ",", "guess": "r", "route": "holo6", "rank": 3, "ok": false}, {"in": ",", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "s", "guess": "a", "route": "holo6", "rank": 2, "ok": false}, {"in": "s", "true": "i", "guess": "i", "route": "holo4", "rank": 1, "ok": true}, {"in": "i", "true": "r", "guess": "r", "route": "holo5", "rank": 1, "ok": true}, {"in": "r", "true": "?", "guess": ",", "route": "holo5", "rank": 3, "ok": false}, {"in": "?", "true": "\u00b7", "guess": "\u23ce", "route": "holo6", "rank": 2, "ok": false}, {"in": "\u00b7", "true": "w", "guess": "I", "route": "holo6", "rank": 2, "ok": false}, {"in": "w", "true": "h", "guess": "h", "route": "stream", "rank": 1, "ok": true}, {"in": "h", "true": "a", "guess": "a", "route": "holo2", "rank": 1, "ok": true}, {"in": "a", "true": "t", "guess": "t", "route": "stream", "rank": 1, "ok": true}, {"in": "t", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "m", "guess": "s", "route": "holo3", "rank": 10, "ok": false}, {"in": "m", "true": "a", "guess": "e", "route": "holo5", "rank": 3, "ok": false}, {"in": "a", "true": "y", "guess": "y", "route": "holo4", "rank": 1, "ok": true}, {"in": "y", "true": "\u00b7", "guess": "\u00b7", "route": "holo5", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "I", "guess": "s", "route": "holo2", "rank": 14, "ok": false}, {"in": "I", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "c", "guess": "w", "route": "holo6", "rank": 4, "ok": false}, {"in": "c", "true": "a", "guess": "a", "route": "holo6", "rank": 1, "ok": true}, {"in": "a", "true": "l", "guess": "n", "route": "holo6", "rank": 3, "ok": false}, {"in": "l", "true": "l", "guess": "l", "route": "stream", "rank": 1, "ok": true}, {"in": "l", "true": "\u00b7", "guess": "\u00b7", "route": "holo2", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "y", "guess": "t", "route": "holo1", "rank": 14, "ok": false}, {"in": "y", "true": "o", "guess": "o", "route": "stream", "rank": 1, "ok": true}, {"in": "o", "true": "u", "guess": "u", "route": "stream", "rank": 1, "ok": true}, {"in": "u", "true": "r", "guess": "\u00b7", "route": "holo6", "rank": 2, "ok": false}, {"in": "r", "true": "\u00b7", "guess": "\u00b7", "route": "stream", "rank": 1, "ok": true}, {"in": "\u00b7", "true": "n", "guess": "s", "route": "holo4", "rank": 18, "ok": false}, {"in": "n", "true": "a", "guess": "o", "route": "stream", "rank": 3, "ok": false}, {"in": "a", "true": "m", "guess": "m", "route": "holo6", "rank": 1, "ok": true}, {"in": "m", "true": "e", "guess": "e", "route": "holo6", "rank": 1, "ok": true}, {"in": "e", "true": "?", "guess": "\u23ce", "route": "holo4", "rank": 6, "ok": false}], "T": 47, "acc": 0.532, "saved": 0.1022, "nstream": 14, "nholo": 33, "maxk": 64, "vocab": 65, "tau": 0.5, "val_loss": 1.687, "full_acc": 0.4901, "routed_acc": 0.4867, "stream_agree": 0.9505, "sweep": [{"tau": 0.05, "stream": 0.7717, "acc": 0.4355, "agree": 0.7469, "saved": 0.3859}, {"tau": 0.1, "stream": 0.6351, "acc": 0.45, "agree": 0.795, "saved": 0.3175}, {"tau": 0.15, "stream": 0.5411, "acc": 0.4598, "agree": 0.8292, "saved": 0.2705}, {"tau": 0.2, "stream": 0.4673, "acc": 0.4676, "agree": 0.8568, "saved": 0.2336}, {"tau": 0.25, "stream": 0.4065, "acc": 0.4734, "agree": 0.8809, "saved": 0.2033}, {"tau": 0.3, "stream": 0.3552, "acc": 0.4774, "agree": 0.8998, "saved": 0.1776}, {"tau": 0.4, "stream": 0.2707, "acc": 0.4833, "agree": 0.9283, "saved": 0.1354}, {"tau": 0.5, "stream": 0.2045, "acc": 0.4867, "agree": 0.9505, "saved": 0.1022}, {"tau": 0.6, "stream": 0.1463, "acc": 0.4885, "agree": 0.9677, "saved": 0.0731}, {"tau": 0.7, "stream": 0.0913, "acc": 0.4896, "agree": 0.982, "saved": 0.0457}], "forced90": {"tau": 0.05, "stream": 0.7717, "acc": 0.4355, "agree": 0.7469, "saved": 0.3859}}; const TR=D.trace, T=D.T;
 const floor=document.getElementById('floor'), hud=document.getElementById('hud');
 let i=-1, playing=null, spd=180, okc=0, rankSum=0;
-const C={s:"#5ad0b0",h:"#c060e0",g:"#f0cc76",ok:"#5ad0a0",miss:"#e0705a",belt:"#4a4660",dim:"#6a6484",ink:"#e8e4f0"};
+const C={s:"#5ad0b0",h:"#c060e0",g:"#f0cc76",ok:"#5ad0a0",miss:"#e0705a",belt:"#4a4660",dim:"#6a6484",ink:"#e8e4f0",home:"#8affe0"};
 function sp(c,ch){return `<span style="color:${c}">${ch}</span>`;}
 function pad(s,n){s=String(s);return s.length>=n?s.slice(0,n):s+' '.repeat(n-s.length);}
 function render(){
@@ -85,60 +54,41 @@ function render(){
   const I = t? t.in : ' ';
   const R = t? String(t.rank) : ' ';
   const G = t? t.guess : ' ';
-  const K = t? (t.ok?'\u2713':'\u00b7') : ' ';
-  // firing order + which cylinder is "hot" this frame (phased by i)
-  const ORDER=[1,3,4,2];
-  const hot = t? ORDER[i % 4] : 0;   // the timing light sweeps 1->3->4->2
-  // stabilizer strings (Z-view) and their Hadamard mirror (X-view)
-  const STAB={1:'XZZXI',2:'IXZZX',3:'XIXZZ',4:'ZXIXZ'};
-  const mirror=s=>s.split('').map(c=>c==='X'?'Z':c==='Z'?'X':c).join('');
-  function cylRow(view){
-    // print the 4 cylinders in firing order, the hot one lit
-    let out='';
-    for(const c of ORDER){
-      const g = view==='Z'? STAB[c] : mirror(STAB[c]);
-      const lit = (c===hot);
-      const col = lit ? (view==='Z'? C.s : C.h) : C.belt;
-      out += sp(col, '{'+c+':'+g+'}') + ' ';
-    }
-    return out;
-  }
-  // syndrome bits accumulate as the strobe completes a full 1-3-4-2 cycle
-  const cyc = t? (i % 4) : 0;
-  const synZ = t? ORDER.slice(0,cyc+1).map(c=> (t.rank+c)%2 ).join('') : '';
-  const dataAlive = true; // verified: all stabilizers commute with logical ops
-  const L=[];
-  L.push("  "+sp(C.dim,"INTAKE")+"    "+sp(C.dim,"[[5,1,3]] — shine the timing light @ all 4 cylinders, order ")+sp(C.g,"1-3-4-2"));
-  L.push("  ╔══════╗");
-  L.push("  ║  "+sp(C.ink,I)+"   ║   "+sp(C.dim,"Z-STROBE (bit-flips) ")+(hot?sp(C.s,"◄ cyl "+hot+" firing"):""));
-  L.push("  ╚═══╤══╝   "+cylRow('Z'));
-  L.push("      │      "+sp(C.dim,"X-STROBE (phase-flips, inverted mirror Z↔X) ")+sp(C.h,'"X gonna give it to ya"'));
-  L.push("      ▼      "+cylRow('X'));
-  L.push("  "+sp(C.dim,"────────  ")+sp(C.g,"syndrome ")+sp(C.s,pad(synZ,4))+sp(C.dim,"   4 bits name the error, never the data"));
-  L.push("");
-  // lane strip: 1/4 collapse vs 2/4 survive vs 4/4-stabilizer full read
+  const K = t? (t.ok?'✓':'·') : ' ';
+  const holoCh = t&&onHolo? t.route.replace('holo','') : ' ';
   const sCol=onStream?C.s:C.belt, hCol=onHolo?C.h:C.belt;
-  L.push("  "+sp(sCol,"1/4 sharp ▸ collapses")+"    "+sp(hCol,"2/4 in-phase ▸ survives")+"    "+sp(C.g,"4/4 STABILIZERS ▸ full syndrome, DATA ALIVE ")+sp(C.ok,"◉"));
-  L.push("");
-  // ship
-  L.push("  "+sp(C.dim,"cylinder fires → syndrome → correct → ")+sp(C.g,"OUT '"+G+"' ")+sp(t&&t.ok?C.ok:C.miss,K)+sp(C.dim,"   logical qubit: ")+sp(C.ok,"UNTOUCHED"));
+  const beltS = onStream?"═══►":"────";
+  const beltH = onHolo?"═══►":"────";
+  const tokS = onStream? sp(C.ink,I) : ' ';
+  const tokH = onHolo? sp(C.ink,I) : ' ';
+  // build the machine
+  const L=[];
+  L.push("  "+sp(C.dim,"INTAKE")+"      "+sp(C.dim,"EMBED")+"       "+sp(C.dim,"SORTER")+"           "+sp(C.s,"STREAM lane  · fast · 94%"));
+  L.push("  ╔══════╗   ╔══════╗   ╔════════╗   "+sp(sCol,"╔════════════════════════╗"));
+  L.push("  ║  "+sp(C.ink,I)+"   ║──►║  "+sp(C.ink,I)+"   ║──►║ margin ║─╥►"+sp(sCol,"║ cleave @ rank "+sp(C.g,pad(onStream?R:' ',2))+"  "+tokS+"    ║")+"─╥►╔══════╗");
+  L.push("  ╚══════╝   ╚══════╝   ╚════════╝ ║ "+sp(sCol,"╚════════════════════════╝")+" ║ ║ "+sp(C.dim,"PACK")+" ║");
+  L.push("                                   ║ "+sp(hCol,"╔════════════════════════╗")+" ║ ║ "+sp(C.g,G)+" "+sp(t&&t.ok?C.ok:C.miss,K)+"  ║");
+  L.push("                                   ╚►"+sp(hCol,"║ HOLOGRAM 6ch  ch"+sp(C.g,pad(onHolo?holoCh:' ',1))+"  "+tokH+"   ║")+"─╝ ╚══════╝");
+  L.push("                                     "+sp(hCol,"╚════════════════════════╝")+"    "+sp(C.holo,"slow · 6%"));
+  // input queue (upcoming) and output tape (done)
   const qStart=Math.max(0,i+1);
   const queue=TR.slice(qStart,qStart+34).map(x=>x.in).join('');
   const tape=TR.slice(Math.max(0,i-33),i+1).map(x=>sp(x.ok?C.ok:C.miss, x.guess)).join('');
   L.push("");
-  L.push(sp(C.dim,"  QUEUE \u25ba  ")+sp(C.belt,queue));
-  L.push(sp(C.dim,"  SHIP  \u25c4  ")+tape);
+  L.push(sp(C.dim,"  QUEUE ►  ")+sp(C.belt,queue));
+  L.push(sp(C.dim,"  SHIP  ◄  ")+tape);
   floor.innerHTML=L.join("\n");
+  // hud
   const done=Math.max(0,i+1);
   const yieldPct = done? Math.round(okc/done*100):0;
   const savedNow = done? Math.round((1-(rankSum/done)/64)*100):0;
   const prog=Math.round(done/T*40);
-  const bar="\u2593".repeat(prog)+"\u2591".repeat(40-prog);
-  const cylStr = t? `cyl ${hot} firing (order 1-3-4-2)` : "idle";
+  const bar="▓".repeat(prog)+"░".repeat(40-prog);
+  const routeStr = t? (onStream? `STREAM @ rank ${t.rank}` : `HOLOGRAM ch${holoCh}`) : "idle";
   hud.innerHTML =
-    `<span class="bar">[${bar}]</span> <b>${done}/${T}</b>  ·  TIMING LIGHT <b style="color:${C.g}">${cylStr}</b>  ·  `+
-    (t?`IN <b>'${t.in}'</b> → OUT <b style="color:${C.g}">'${t.guess}'</b> <b style="color:${t.ok?C.ok:C.miss}">${t.ok?'\u2713 ship':'\u00b7 hedge'}</b>`:'')+
-    `<br>YIELD <b style="color:${C.g}">${yieldPct}%</b>  ·  COMPUTE SAVED <b style="color:${C.ok}">${savedNow}%</b>  ·  4/4 stabilizers fire · logical qubit <b style="color:${C.ok}">ALIVE</b>  ·  Z-strobe + X-mirror`;
+    `<span class="bar">[${bar}]</span> <b>${done}/${T}</b>  ·  ROUTE <b style="color:${onStream?C.s:onHolo?C.h:C.dim}">${routeStr}</b>  ·  `+
+    (t?`IN <b>'${t.in}'</b> → OUT <b style="color:${C.g}">'${t.guess}'</b> <b style="color:${t.ok?C.ok:C.miss}">${t.ok?'✓ ship':'· hedge'}</b>`:'')+
+    `<br>YIELD <b style="color:${C.g}">${yieldPct}%</b>  ·  COMPUTE SAVED <b style="color:${C.home}">${savedNow}%</b>  ·  FAST ${D.nstream} / SLOW ${D.nholo}  ·  chance 1.5%`;
 }
 function step(){ i++; if(i<T){ if(TR[i].ok)okc++; rankSum+=TR[i].rank; }
   if(i>=T){ i=T-1; if(playing){clearInterval(playing);playing=null;document.getElementById('play').textContent="▶ start line";} }

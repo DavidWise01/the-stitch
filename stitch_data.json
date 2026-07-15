@@ -1,0 +1,471 @@
+{
+ "trace": [
+  {
+   "in": ".",
+   "true": "W",
+   "guess": "\u23ce",
+   "route": "holo1",
+   "rank": 7,
+   "ok": false
+  },
+  {
+   "in": "W",
+   "true": "h",
+   "guess": "A",
+   "route": "holo2",
+   "rank": 2,
+   "ok": false
+  },
+  {
+   "in": "h",
+   "true": "e",
+   "guess": "a",
+   "route": "holo2",
+   "rank": 3,
+   "ok": false
+  },
+  {
+   "in": "e",
+   "true": "n",
+   "guess": "n",
+   "route": "holo6",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "n",
+   "true": "c",
+   "guess": "\u00b7",
+   "route": "holo6",
+   "rank": 3,
+   "ok": false
+  },
+  {
+   "in": "c",
+   "true": "e",
+   "guess": "e",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "e",
+   "true": "\u00b7",
+   "guess": "\u00b7",
+   "route": "holo4",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "\u00b7",
+   "true": "a",
+   "guess": "t",
+   "route": "holo6",
+   "rank": 4,
+   "ok": false
+  },
+  {
+   "in": "a",
+   "true": "r",
+   "guess": "\u00b7",
+   "route": "holo4",
+   "rank": 5,
+   "ok": false
+  },
+  {
+   "in": "r",
+   "true": "e",
+   "guess": "e",
+   "route": "holo6",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "e",
+   "true": "\u00b7",
+   "guess": "\u00b7",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "\u00b7",
+   "true": "y",
+   "guess": "t",
+   "route": "holo4",
+   "rank": 8,
+   "ok": false
+  },
+  {
+   "in": "y",
+   "true": "o",
+   "guess": "o",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "o",
+   "true": "u",
+   "guess": "u",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "u",
+   "true": ",",
+   "guess": "r",
+   "route": "holo6",
+   "rank": 3,
+   "ok": false
+  },
+  {
+   "in": ",",
+   "true": "\u00b7",
+   "guess": "\u00b7",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "\u00b7",
+   "true": "s",
+   "guess": "a",
+   "route": "holo6",
+   "rank": 2,
+   "ok": false
+  },
+  {
+   "in": "s",
+   "true": "i",
+   "guess": "i",
+   "route": "holo4",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "i",
+   "true": "r",
+   "guess": "r",
+   "route": "holo5",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "r",
+   "true": "?",
+   "guess": ",",
+   "route": "holo5",
+   "rank": 3,
+   "ok": false
+  },
+  {
+   "in": "?",
+   "true": "\u00b7",
+   "guess": "\u23ce",
+   "route": "holo6",
+   "rank": 2,
+   "ok": false
+  },
+  {
+   "in": "\u00b7",
+   "true": "w",
+   "guess": "I",
+   "route": "holo6",
+   "rank": 2,
+   "ok": false
+  },
+  {
+   "in": "w",
+   "true": "h",
+   "guess": "h",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "h",
+   "true": "a",
+   "guess": "a",
+   "route": "holo2",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "a",
+   "true": "t",
+   "guess": "t",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "t",
+   "true": "\u00b7",
+   "guess": "\u00b7",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "\u00b7",
+   "true": "m",
+   "guess": "s",
+   "route": "holo3",
+   "rank": 10,
+   "ok": false
+  },
+  {
+   "in": "m",
+   "true": "a",
+   "guess": "e",
+   "route": "holo5",
+   "rank": 3,
+   "ok": false
+  },
+  {
+   "in": "a",
+   "true": "y",
+   "guess": "y",
+   "route": "holo4",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "y",
+   "true": "\u00b7",
+   "guess": "\u00b7",
+   "route": "holo5",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "\u00b7",
+   "true": "I",
+   "guess": "s",
+   "route": "holo2",
+   "rank": 14,
+   "ok": false
+  },
+  {
+   "in": "I",
+   "true": "\u00b7",
+   "guess": "\u00b7",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "\u00b7",
+   "true": "c",
+   "guess": "w",
+   "route": "holo6",
+   "rank": 4,
+   "ok": false
+  },
+  {
+   "in": "c",
+   "true": "a",
+   "guess": "a",
+   "route": "holo6",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "a",
+   "true": "l",
+   "guess": "n",
+   "route": "holo6",
+   "rank": 3,
+   "ok": false
+  },
+  {
+   "in": "l",
+   "true": "l",
+   "guess": "l",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "l",
+   "true": "\u00b7",
+   "guess": "\u00b7",
+   "route": "holo2",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "\u00b7",
+   "true": "y",
+   "guess": "t",
+   "route": "holo1",
+   "rank": 14,
+   "ok": false
+  },
+  {
+   "in": "y",
+   "true": "o",
+   "guess": "o",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "o",
+   "true": "u",
+   "guess": "u",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "u",
+   "true": "r",
+   "guess": "\u00b7",
+   "route": "holo6",
+   "rank": 2,
+   "ok": false
+  },
+  {
+   "in": "r",
+   "true": "\u00b7",
+   "guess": "\u00b7",
+   "route": "stream",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "\u00b7",
+   "true": "n",
+   "guess": "s",
+   "route": "holo4",
+   "rank": 18,
+   "ok": false
+  },
+  {
+   "in": "n",
+   "true": "a",
+   "guess": "o",
+   "route": "stream",
+   "rank": 3,
+   "ok": false
+  },
+  {
+   "in": "a",
+   "true": "m",
+   "guess": "m",
+   "route": "holo6",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "m",
+   "true": "e",
+   "guess": "e",
+   "route": "holo6",
+   "rank": 1,
+   "ok": true
+  },
+  {
+   "in": "e",
+   "true": "?",
+   "guess": "\u23ce",
+   "route": "holo4",
+   "rank": 6,
+   "ok": false
+  }
+ ],
+ "T": 47,
+ "acc": 0.532,
+ "saved": 0.1022,
+ "nstream": 14,
+ "nholo": 33,
+ "maxk": 64,
+ "vocab": 65,
+ "tau": 0.5,
+ "val_loss": 1.687,
+ "full_acc": 0.4901,
+ "routed_acc": 0.4867,
+ "stream_agree": 0.9505,
+ "sweep": [
+  {
+   "tau": 0.05,
+   "stream": 0.7717,
+   "acc": 0.4355,
+   "agree": 0.7469,
+   "saved": 0.3859
+  },
+  {
+   "tau": 0.1,
+   "stream": 0.6351,
+   "acc": 0.45,
+   "agree": 0.795,
+   "saved": 0.3175
+  },
+  {
+   "tau": 0.15,
+   "stream": 0.5411,
+   "acc": 0.4598,
+   "agree": 0.8292,
+   "saved": 0.2705
+  },
+  {
+   "tau": 0.2,
+   "stream": 0.4673,
+   "acc": 0.4676,
+   "agree": 0.8568,
+   "saved": 0.2336
+  },
+  {
+   "tau": 0.25,
+   "stream": 0.4065,
+   "acc": 0.4734,
+   "agree": 0.8809,
+   "saved": 0.2033
+  },
+  {
+   "tau": 0.3,
+   "stream": 0.3552,
+   "acc": 0.4774,
+   "agree": 0.8998,
+   "saved": 0.1776
+  },
+  {
+   "tau": 0.4,
+   "stream": 0.2707,
+   "acc": 0.4833,
+   "agree": 0.9283,
+   "saved": 0.1354
+  },
+  {
+   "tau": 0.5,
+   "stream": 0.2045,
+   "acc": 0.4867,
+   "agree": 0.9505,
+   "saved": 0.1022
+  },
+  {
+   "tau": 0.6,
+   "stream": 0.1463,
+   "acc": 0.4885,
+   "agree": 0.9677,
+   "saved": 0.0731
+  },
+  {
+   "tau": 0.7,
+   "stream": 0.0913,
+   "acc": 0.4896,
+   "agree": 0.982,
+   "saved": 0.0457
+  }
+ ],
+ "forced90": {
+  "tau": 0.05,
+  "stream": 0.7717,
+  "acc": 0.4355,
+  "agree": 0.7469,
+  "saved": 0.3859
+ }
+}
